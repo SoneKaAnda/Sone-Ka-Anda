@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sone Ka Anda - Game</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #fff8e1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+    .screen { display: none; padding: 20px; text-align: center; }
+    .active { display: block; }
+    button {
+        padding: 12px 25px;
+        font-size: 18px;
+        border: none;
+        background: gold;
+        border-radius: 10px;
+        margin-top: 15px;
+        cursor: pointer;
+    }
+    input {
+        width: 90%;
+        padding: 10px;
+        margin: 8px 0;
+        font-size: 16px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+    }
+</style>
+</head>
+<body>
+
+<!-- WELCOME SCREEN -->
+<div id="welcomeScreen" class="screen active">
+    <h1>Welcome</h1>
+    <button onclick="goTo('startScreen')">Start</button>
+</div>
+
+<!-- START SCREEN -->
+<div id="startScreen" class="screen">
+    <h2>Sone Ka Anda</h2>
+    <button onclick="goTo('signupScreen')">Sign Up</button>
+    <button onclick="goTo('loginScreen')">Login</button>
+</div>
+
+<!-- SIGNUP SCREEN -->
+<div id="signupScreen" class="screen">
+    <h2>Create Account</h2>
+    <input type="text" placeholder="Name" />
+    <input type="text" placeholder="Contact Number" />
+    <input type="email" placeholder="Email ID" />
+    <button onclick="goTo('profileScreen')">Continue</button>
+</div>
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen" class="screen">
+    <h2>Login</h2>
+    <input type="email" placeholder="Email ID" />
+    <input type="password" placeholder="Password" />
+    <button onclick="goTo('profileScreen')">Login</button>
+</div>
+
+<!-- PROFILE COMPLETION -->
+<div id="profileScreen" class="screen">
+    <h2>Complete Profile</h2>
+    <input type="text" placeholder="Full Name" />
+    <input type="text" placeholder="Mobile Number" />
+    <input type="email" placeholder="Email ID" />
+    <label>Upload Profile Photo</label><br>
+    <input type="file" accept="image/*" />
+    <button>Save & Continue</button>
+</div>
+
+<script>
+function goTo(screenId) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(screenId).classList.add('active');
+}
+</script>
+
+    
+<!-- GAME SCREEN -->
+<div id="gameScreen" class="screen">
+    <h2>Sone Ka Anda</h2>
+    <p>Coins: <span id="coinCount">0</span></p>
+    <img id="goldenEgg" src="/mnt/data/Square.png" style="width:200px; height:auto; cursor:pointer;" />
+    <p>(10 taps = 1 paisa)</p>
+</div>
+
+<script>
+function goTo(screenId) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(screenId).classList.add('active');
+}
+
+let taps = 0;
+let coins = 0;
+
+const egg = document.getElementById('goldenEgg');
+const coinCount = document.getElementById('coinCount');
+
+egg.addEventListener('click', () => {
+    taps++;
+    if (taps >= 10) {
+        coins++;
+        taps = 0;
+        coinCount.innerText = coins;
+    }
+});
+</script>
+
+</body>
+</html>
